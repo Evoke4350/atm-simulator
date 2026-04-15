@@ -1,0 +1,35 @@
+)CM ATM TRANSACTION RECEIPT SKELETON
+)CM USED FOR PRINT/HARDCOPY OUTPUT
+)CM ============================================
+)DOT RECEIPT
+=========================================
+  ATM TRANSACTION RECEIPT
+  &ZDATE  &ZTIME
+=========================================
+
+  CARD:     ****-****-****-&LAST4
+  ACCOUNT:  &ACCTNAME
+  TYPE:     &TXNTYPE
+
+)SEL &TXNTYPE = WITHDRAWAL
+  AMOUNT:      $&DISPAMT
+  TOTAL BILLS:  &TOTBILLS (DP-OPTIMIZED)
+
+  BILL BREAKDOWN:
+    $100 x &BILLS100
+     $50 x &BILLS050
+     $20 x &BILLS020
+     $10 x &BILLS010
+      $5 x &BILLS005
+      $1 x &BILLS001
+)ENDSEL
+)SEL &TXNTYPE = DEPOSIT
+  AMOUNT:      $&DEPAMT
+)ENDSEL
+
+  BALANCE:   $&NEWBAL
+
+=========================================
+  POWERED BY: DP + LUHN + BENFORD + MOD
+=========================================
+)ENDDOT
